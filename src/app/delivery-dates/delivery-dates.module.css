@@ -1,0 +1,71 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section {
+  background-color: white;
+  border: 1px solid #E6DDD0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+:global(.dark) .section {
+  background-color: #1A1514;
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+.weekdayGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.checkboxCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1.5px solid #E6DDD0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+:global(.dark) .checkboxCard {
+  border-color: rgba(201, 168, 76, 0.15);
+}
+
+.checkboxCard:hover {
+  border-color: #C9A84C;
+  background-color: rgba(201, 168, 76, 0.03);
+}
+
+.listGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.dateBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #FAF9F6;
+  border: 1.5px solid #E6DDD0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:global(.dark) .dateBadge {
+  background-color: rgba(201, 168, 76, 0.05);
+  border-color: rgba(201, 168, 76, 0.2);
+}

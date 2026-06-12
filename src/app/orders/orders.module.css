@@ -1,0 +1,102 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.splitLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .splitLayout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  
+  .calendarSection {
+    flex: 1.5;
+  }
+  
+  .sidebarSection {
+    flex: 1;
+    position: sticky;
+    top: 94px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.calendarDay {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px;
+  border: 1px solid #E6DDD0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 50px;
+}
+
+:global(.dark) .calendarDay {
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+.calendarDay:hover {
+  border-color: #C9A84C;
+  background-color: rgba(201, 168, 76, 0.05);
+}
+
+.selectedDay {
+  border-color: #8B1A1A !important;
+  background-color: rgba(139, 26, 26, 0.05);
+  box-shadow: 0 0 0 2px rgba(139, 26, 26, 0.2);
+}
+
+:global(.dark) .selectedDay {
+  border-color: #C9A84C !important;
+  background-color: rgba(201, 168, 76, 0.1);
+  box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.3);
+}
+
+.today {
+  font-weight: 700;
+  color: #8B1A1A;
+  border: solid 2px #8B1A1A;
+}
+
+:global(.dark) .today {
+  color: #C9A84C;
+  border: solid 2px #C9A84C;
+}
+
+.dotContainer {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #8B1A1A;
+}
+
+:global(.dark) .dot {
+  background-color: #C9A84C;
+}

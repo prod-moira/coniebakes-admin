@@ -1,0 +1,87 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section {
+  background-color: white;
+  border: 1px solid #E6DDD0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+:global(.dark) .section {
+  background-color: #1A1514;
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  background-color: #FAF9F6;
+  color: #2E2522;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  border-bottom: 1.5px solid #E6DDD0;
+}
+
+:global(.dark) .table th {
+  background-color: rgba(201, 168, 76, 0.03);
+  color: #ECEFF1;
+  border-color: rgba(201, 168, 76, 0.2);
+}
+
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(230, 221, 208, 0.5);
+  font-size: 14px;
+}
+
+:global(.dark) .table td {
+  border-color: rgba(201, 168, 76, 0.1);
+}
+
+.table tr:hover {
+  background-color: rgba(245, 240, 232, 0.3);
+}
+
+:global(.dark) .table tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.input {
+  width: 100px;
+  padding: 6px 10px;
+  border: 1.5px solid #E6DDD0;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  background-color: white;
+}
+
+:global(.dark) .input {
+  border-color: rgba(201, 168, 76, 0.2);
+  background-color: #120D0C;
+  color: white;
+}
+
+.input:focus {
+  border-color: #C9A84C;
+}
