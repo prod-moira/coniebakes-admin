@@ -206,34 +206,64 @@ export default function OrdersPage() {
 
             {/* Grid days */}
             <div className={styles.calendarGrid}>
-              {calendarCells.map((day, idx) => {
-                if (day === null) {
-                  return <div key={`empty-${idx}`} className="aspect-ratio min-h-[50px]" />;
-                }
-
-                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-                const hasOrders = activeDates.has(dateStr);
-                const isSelected = selectedDate === dateStr;
-                const isToday =
-                  now.getDate() === day &&
-                  now.getMonth() === currentMonth &&
-                  now.getFullYear() === currentYear;
-
+            {calendarCells.map((day, idx) => {
+              if (day === null) {
                 return (
                   <div
-                    key={`day-${day}`}
-                    onClick={() => handleDateClick(day)}
-                    className={`${styles.calendarDay} ${isSelected ? styles.selectedDay : ''} ${isToday ? styles.today : ''}`}
-                  >
-                    <span className="text-xs font-semibold">{day}</span>
-                    {hasOrders && (
-                      <div className={styles.dotContainer}>
-                        <div className={styles.dot} />
-                      </div>
-                    )}
-                  </div>
+                    key={`empty-${idx}`}
+                    className="aspect-ratio min-h-[50px]"
+                  />
                 );
-              })}
+              }
+
+              const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+              // Map lookup with safe fallback
+              const dayData = activeDates.get(dateStr) ?? {
+                confirmed: 0,
+                pending: 0,
+                cancelled: 0,
+              };
+
+              // Boolean flags
+              const hasConfirmed = dayData.confirmed > 0;
+              const hasPending = dayData.pending > 0;
+              const hasCancelled = dayData.cancelled > 0;
+
+              const hasOrders = hasConfirmed || hasPending || hasCancelled;
+
+              const isSelected = selectedDate === dateStr;
+
+              const isToday =
+                now.getDate() === day &&
+                now.getMonth() === currentMonth &&
+                now.getFullYear() === currentYear;
+
+              return (
+                <div
+                  key={`day-${day}`}
+                  onClick={() => handleDateClick(day)}
+                  className={`${styles.calendarDay} ${
+                    isSelected ? styles.selectedDay : ''
+                  } ${isToday ? styles.today : ''}`}
+                >
+                  <span className="text-xs font-semibold">{day}</span>
+
+                  {/* dots */}
+                  {hasOrders && (
+                    <div className={styles.dotContainer}>
+                      {hasPending && (
+                        <div className={styles.dotPending} />
+                      )}
+
+                      {hasConfirmed && (
+                        <div className={styles.dotConfirmed} />
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
             </div>
           </div>
 
@@ -256,9 +286,9 @@ export default function OrdersPage() {
                     type="button"
                     onClick={() => setStatusFilter(status)}
                     className={[
-                      'mr-1 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors',
+                      'font-montserrat mr-1 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors',
                       statusFilter === status
-                        ? 'bg-[#8B1A1A] text-white'
+                        ? 'bg-[#8B1A1A] text-white dark:bg-[#C9A84C]  dark:text-black'
                         : 'bg-[#E6DDD0] dark:bg-white/5 text-[#6E5F5A] dark:text-[#B0BEC5] hover:bg-[#C9A84C]/20',
                     ].join(' ')}
                   >

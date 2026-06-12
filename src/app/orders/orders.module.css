@@ -85,9 +85,25 @@
 
 .dotContainer {
   display: flex;
-  justify-content: center;
-  gap: 2px;
+  justify-content: end;
+  align-items: end;
+  gap: 3px;
   margin-top: 2px;
+  margin-right: 2px;
+}
+
+.dotConfirmed {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #166534;
+}
+
+.dotPending {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #C9A84C;
 }
 
 .dot {
