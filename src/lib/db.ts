@@ -79,6 +79,8 @@ const SEED_PRODUCTS: Product[] = [
     id: 'burnt-basque',
     name: 'Burnt Basque Cheesecake',
     category: 'cakes',
+    description: 'Classic burnt Basque cheesecake.',
+    images: [],
     variants: [
       { label: 'Regular 6in', price: 690, unit: 'cake' },
       { label: 'Large 6in', price: 1350, unit: 'cake' }
@@ -87,10 +89,13 @@ const SEED_PRODUCTS: Product[] = [
     shelfLife: '4-5 days',
     available: true
   },
+
   {
     id: 'burnt-basque-blueberries',
     name: 'Burnt Basque w/ Blueberries',
     category: 'cakes',
+    description: 'Burnt Basque cheesecake topped with blueberries.',
+    images: [],
     variants: [
       { label: 'Regular 6in', price: 790, unit: 'cake' },
       { label: 'Large 6in', price: 1500, unit: 'cake' }
@@ -99,10 +104,13 @@ const SEED_PRODUCTS: Product[] = [
     shelfLife: '3-4 days',
     available: true
   },
+
   {
     id: 'chocolate-cake',
     name: 'Chocolate Cake',
     category: 'cakes',
+    description: 'Rich and moist chocolate cake.',
+    images: [],
     variants: [
       { label: 'Regular 8x8', price: 650, unit: 'cake' }
     ],
@@ -110,10 +118,13 @@ const SEED_PRODUCTS: Product[] = [
     shelfLife: '4-5 days',
     available: true
   },
+
   {
     id: 'cookies',
     name: 'Cookies',
     category: 'cookies',
+    description: 'Freshly baked cookies.',
+    images: [],
     variants: [
       { label: 'Regular 25g - 5pcs', price: 130, unit: 'box' },
       { label: 'Regular 25g - 10pcs', price: 250, unit: 'box' },
@@ -126,10 +137,13 @@ const SEED_PRODUCTS: Product[] = [
     shelfLife: '1-2 weeks',
     available: true
   },
+
   {
     id: 'oatmeal-cookies',
     name: 'Oatmeal Cookies',
     category: 'cookies',
+    description: 'Chewy oatmeal cookies.',
+    images: [],
     variants: [
       { label: 'Regular 25g - 5pcs', price: 160, unit: 'box' },
       { label: 'Regular 25g - 10pcs', price: 300, unit: 'box' },

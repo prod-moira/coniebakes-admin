@@ -26,12 +26,6 @@ let db: Firestore | null = null;
 let storage: FirebaseStorage | null = null;
 let auth: Auth | null = null;
 
-console.log('Firebase Debug:', {
-  isMockFirebase,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  apiKeyExists: !!process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-});
-
 if (!isMockFirebase) {
   try {
     app = getApps().length
@@ -42,7 +36,7 @@ if (!isMockFirebase) {
     storage = getStorage(app);
     auth = getAuth(app);
 
-    console.log('✅ Firebase initialized');
+    console.log('Firebase initialized');
   } catch (error) {
     console.error(error);
   }

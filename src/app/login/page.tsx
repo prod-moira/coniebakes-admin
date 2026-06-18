@@ -105,7 +105,7 @@ export default function LoginPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: linear-gradient(135deg, #1E1A19 0%, #120D0C 100%);
+          background: #f4f4f4;
           padding: 20px;
         }
         
@@ -126,13 +126,14 @@ export default function LoginPage() {
         }
 
         .login-brand {
-          font-family: 'Playfair Display', serif;
+          font-family: 'Poppins', Arial;
+          font-weight: 600;
           font-size: 32px;
           color: var(--admin-crimson);
           margin-bottom: 4px;
         }
         .login-subtitle {
-          font-size: 13px;
+          font-size: 11px;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 2px;
