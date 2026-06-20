@@ -179,35 +179,35 @@ export default function DeliveryDatesPage() {
         </div>
       ) : (
         <>
-          {/* Section 1: Recurring Blocked Weekdays */}
-          <div className={styles.section}>
-            <h2 className="font-montserrat text-lg font-bold text-[#8B1A1A] dark:text-[#C9A84C] mb-2">
-              Recurring Blocked Weekdays
-            </h2>
-            <p className="text-xs text-[#6E5F5A] dark:text-[#B0BEC5] mb-4">
-              Select the days of the week when deliveries are consistently unavailable.
-            </p>
-            <div className={styles.weekdayGrid}>
-              {DAYS_OF_WEEK.map(({ value, label }) => {
-                const isChecked = config.blockedDays.includes(value);
-                return (
-                  <div
-                    key={value}
-                    onClick={() => handleToggleWeekday(value)}
-                    className={`${styles.checkboxCard} ${isChecked ? 'border-[#8B1A1A] dark:border-[#C9A84C] bg-[#8B1A1A]/5 dark:bg-[#C9A84C]/5' : ''}`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => {}} // handled by click of parent wrapper
-                      className="w-4 h-4 text-[#8B1A1A] accent-[#8B1A1A] dark:accent-[#C9A84C] border-gray-300 rounded cursor-pointer"
-                    />
-                    <span className="text-xs font-semibold select-none">{label}</span>
-                  </div>
-                );
-              })}
-            </div>
+        {/* Section 1: Recurring Delivery Days */}
+        <div className={styles.section}>
+          <h2 className="font-montserrat text-lg font-bold text-[#8B1A1A] dark:text-[#C9A84C] mb-2">
+            Recurring Delivery Days
+          </h2>
+          <p className="text-xs text-[#6E5F5A] dark:text-[#B0BEC5] mb-4">
+            Select the days of the week when deliveries are available. Unchecked days are blocked.
+          </p>
+          <div className={styles.weekdayGrid}>
+            {DAYS_OF_WEEK.map(({ value, label }) => {
+              const isAvailable = !config.blockedDays.includes(value);
+              return (
+                <div
+                  key={value}
+                  onClick={() => handleToggleWeekday(value)}
+                  className={`${styles.checkboxCard} ${isAvailable ? 'border-[#8B1A1A] dark:border-[#C9A84C] bg-[#8B1A1A]/5 dark:bg-[#C9A84C]/5' : ''}`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={isAvailable}
+                    onChange={() => {}}
+                    className="w-4 h-4 text-[#8B1A1A] accent-[#8B1A1A] dark:accent-[#C9A84C] border-gray-300 rounded cursor-pointer"
+                  />
+                  <span className="text-xs font-semibold select-none">{label}</span>
+                </div>
+              );
+            })}
           </div>
+        </div>
 
           {/* Section 2: One-off Blocked Dates */}
           <div className={styles.section}>
