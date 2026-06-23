@@ -20,7 +20,7 @@ export function computeBreakdown(
   // Filter completed orders in the selected month
   const filteredOrders = orders.filter(order => {
     return (
-      order.status === 'completed' &&
+      order.status === 'confirmed' &&
       order.deliveryDate &&
       order.deliveryDate.startsWith(monthStr)
     );
