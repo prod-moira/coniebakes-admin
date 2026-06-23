@@ -6,6 +6,7 @@ import {
   saveProduct,
   deleteProduct,
   getAllAddons,
+  saveAddon,
   deleteAddon,
   Product,
   Addon,
@@ -38,7 +39,7 @@ export default function ProductsPage() {
     loadData();
   }, []);
 
-  // optimistic availability toggle
+  // optimistic availability toggle for products
   const handleToggleAvailable = async (product: Product) => {
     const previousState = [...products];
     const updated: Product = { ...product, available: !product.available };
@@ -55,6 +56,26 @@ export default function ProductsPage() {
     } catch (err: any) {
       setProducts(previousState);
       alert(err.message || 'Failed to save availability change.');
+    }
+  };
+
+  // optimistic availability toggle for addons
+  const handleToggleAddonAvailable = async (addon: Addon) => {
+    const previousState = [...addons];
+    const updated: Addon = { ...addon, available: addon.available === false ? true : false };
+    
+    // optimistic update
+    setAddons(prev => prev.map(a => a.id === addon.id ? updated : a));
+    
+    try {
+      const res = await saveAddon(updated);
+      if (!res.success) {
+        setAddons(previousState);
+        alert(res.error || 'Failed to save addon availability change.');
+      }
+    } catch (err: any) {
+      setAddons(previousState);
+      alert(err.message || 'Failed to save addon availability change.');
     }
   };
 
@@ -233,7 +254,7 @@ export default function ProductsPage() {
                   >
                     🗑️
                   </button>
-
+{/* 
                   <div className="aspect-square bg-[#E6DDD0]/25 dark:bg-black/20 rounded-lg overflow-hidden flex items-center justify-center mb-3">
                     {addon.image ? (
                       <img
@@ -244,15 +265,33 @@ export default function ProductsPage() {
                     ) : (
                       <span className="text-[#6E5F5A] dark:text-[#B0BEC5] text-2xl">🍰</span>
                     )}
-                  </div>
+                  </div> */}
 
-                  <div>
-                    <h3 className="font-semibold text-xs text-[#2E2522] dark:text-[#ECEFF1] line-clamp-1">
-                      {addon.name}
-                    </h3>
-                    <span className="text-sm font-bold text-[#8B1A1A] dark:text-[#C9A84C] mt-1 block">
-                      ₱{addon.price}
-                    </span>
+                  <div className="flex flex-col justify-between flex-1">
+                    <div>
+                      <h3 className="font-semibold text-xs text-[#2E2522] dark:text-[#ECEFF1] line-clamp-1">
+                        {addon.name}
+                      </h3>
+                      <span className="text-sm font-bold text-[#8B1A1A] dark:text-[#C9A84C] mt-1 block">
+                        ₱{addon.price}
+                      </span>
+                    </div>
+
+                    {/* Addon availability toggle switch */}
+                    <div className="mt-3 pt-2 border-t border-[#E6DDD0] dark:border-[#C9A84C]/10 flex items-center justify-between">
+                      <label className="flex items-center gap-1.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={addon.available !== false}
+                          onChange={() => handleToggleAddonAvailable(addon)}
+                          className="sr-only peer"
+                        />
+                        <div className="w-7 h-4 bg-gray-200 dark:bg-neutral-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all dark:border-gray-600 peer-checked:bg-[#8B1A1A] dark:peer-checked:bg-[#C9A84C] relative"></div>
+                        <span className="text-[10px] font-semibold text-[#6E5F5A] dark:text-[#ECEFF1]">
+                          {addon.available !== false ? 'Active' : 'Off'}
+                        </span>
+                      </label>
+                    </div>
                   </div>
                 </div>
               ))}

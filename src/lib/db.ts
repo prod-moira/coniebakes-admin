@@ -62,6 +62,7 @@ export interface Addon {
   price: number;
   image: string;   // Firebase Storage URL — NOT imageUrl
   isAddon: true;
+  available?: boolean;
 }
 
 export interface Inquiry {
@@ -483,19 +484,30 @@ export async function getRecentInquiries(limitCount: number = 20): Promise<Inqui
 // 6. ADDONS
 export async function getAllAddons(): Promise<Addon[]> {
   if (isMockFirebase || !db) {
-    return getMockData().addons;
+    return getMockData().addons.map(addon => ({
+      ...addon,
+      available: addon.available !== false
+    }));
   }
 
   try {
     const snapshot = await getDocs(collection(db, 'addons'));
     const addonsList: Addon[] = [];
     snapshot.forEach(doc => {
-      addonsList.push({ id: doc.id, ...doc.data() } as Addon);
+      const data = doc.data();
+      addonsList.push({
+        id: doc.id,
+        ...data,
+        available: data.available !== false
+      } as Addon);
     });
     return addonsList;
   } catch (error) {
     console.error('Error fetching addons from Firestore:', error);
-    return getMockData().addons;
+    return getMockData().addons.map(addon => ({
+      ...addon,
+      available: addon.available !== false
+    }));
   }
 }
 
